@@ -41,9 +41,9 @@ Power Query was used to prepare the main job postings table:
 - Added a unique job identifier using an index column.
 - Reorganized columns for analysis and modelling.
 
-![Job postings Power Query](images/power_query_jobs.png)
+![Job postings Power Query](images/power_query_jobs.jpg)
 
-![Job postings transformation steps](images/jobs_applied_steps.png)
+![Job postings transformation steps](images/jobs_applied_steps.jpg)
 
 ### 2. Skills Table (`data_jobs_skills`)
 
@@ -57,21 +57,21 @@ The original skills field contained multiple skills within a single job posting.
 
 This created a normalized structure with individual skills represented as separate rows for each job ID.
 
-![Skills Power Query](images/power_query_skills.png)
+![Skills Power Query](images/power_query_skills.jpg)
 
-![Skills transformation steps](images/skills_applied_steps.png)
+![Skills transformation steps](images/skills_applied_steps.jpg)
 
 ## Data Modelling and DAX
 
 A one-to-many relationship was established between `data_jobs_all` and `data_jobs_skills` using `job_id` as the common key. This allows job-level attributes to filter associated skill records without flattening the entire dataset into a single table.
 
-![Power Pivot data model](images/data_model.png)
+![Power Pivot data model](images/data_model.jpg)
 
 The analysis uses measures including distinct job count, median salary, skill count, skills per job, skill likelihood and US/non-US median salaries.
 
 The distinct job count uses `DISTINCTCOUNT` to avoid counting the same posting multiple times. Skill likelihood represents the proportion of relevant job postings requesting a particular skill; skills per job measures the average number of skill records per posting.
 
-![Power Pivot measures](images/power_pivot_dax.png)
+![Power Pivot measures](images/power_pivot_dax.jpg)
 
 ## Exploratory Data Analysis and Key Findings
 
@@ -79,7 +79,7 @@ The distinct job count uses `DISTINCTCOUNT` to avoid counting the same posting m
 
 The saved skill-demand analysis is filtered to Data Engineer roles in the United States.
 
-![Top skills](images/top_skills.png)
+![Top skills](images/top_skills.jpg)
 
 | Skill | Skill likelihood |
 |---|---:|
@@ -98,7 +98,7 @@ The saved skill-demand analysis is filtered to Data Engineer roles in the United
 
 ### 2. Relationship Between Skills and Salary
 
-![Salary versus skills](images/salary_vs_skills.png)
+![Salary versus skills](images/salary_vs_skills.jpg)
 
 | Job role | Median annual salary (USD) | Average skills per job |
 |---|---:|---:|
@@ -121,7 +121,7 @@ The saved analysis reports an overall median salary of **$115,000** and an avera
 
 An interactive country slicer enables comparisons between selected-country salaries and US/non-US benchmarks.
 
-![Country salary comparison](images/country_salary_analysis.png)
+![Country salary comparison](images/country_salary_analysis.jpg)
 
 | Salary benchmark | Median annual salary (USD) |
 |---|---:|
@@ -138,7 +138,7 @@ The US benchmark is approximately 7.0% higher than the non-US benchmark. The Aus
 
 The saved skill-salary analysis is filtered to Data Analyst roles.
 
-![Skill salary and demand](images/skill_salary_analysis.png)
+![Skill salary and demand](images/skill_salary_analysis.jpg)
 
 | Skill | Median annual salary (USD) | Skill likelihood |
 |---|---:|---:|
@@ -198,6 +198,4 @@ Data-Jobs-Market-Analysis/
 3. Use the available slicers to explore different countries and job roles.
 4. Open Power Query and Power Pivot to inspect transformations, relationships and measures. Refreshing queries may require access to the original source data.
 
-## Acknowledgements
 
-The supplied workbook metadata credits Luke Barousse. The original dataset and tutorial should be credited according to their applicable terms when publishing this project.
